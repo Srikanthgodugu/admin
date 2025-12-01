@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -9,13 +9,14 @@ import { RouterModule } from '@angular/router';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  @Input() isSidebarCollapsed = false;
   @Output() menuToggle = new EventEmitter<void>();
   isMenuOpen = false;
   user = {
-    name: 'Admin User',
-    email: 'admin@example.com',
+    name: 'Admin',
+    email: 'godugu@gmail.com',
     avatar: null
-  };
+  }; 
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;

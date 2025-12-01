@@ -1,33 +1,24 @@
-<header class="header">
+<header class="header" [class.sidebar-collapsed]="isSidebarCollapsed">
   <div class="header-left">
+    <div class="header-logo">
+      <h4 class="logo-text">MSR</h4>
+    </div>
     <button class="menu-toggle-btn" type="button" (click)="onMenuToggle()">
       <i class="bi bi-list"></i>
     </button>
-    <h1 class="header-title">Construction Admin Panel</h1>
   </div>
   
   <div class="header-right">
-    <div class="header-actions">
-      <button class="icon-btn" type="button" title="Notifications">
-        <i class="bi bi-bell"></i>
-        <span class="badge">3</span>
-      </button>
-      <button class="icon-btn" type="button" title="Messages">
-        <i class="bi bi-envelope"></i>
-        <span class="badge">2</span>
-      </button>
-    </div>
-    
     <div class="user-menu">
       <div class="user-info" (click)="toggleMenu()">
         <div class="user-avatar">
-          <i class="bi bi-person-circle"></i>
+          <i class="bi bi-person"></i>
         </div>
         <div class="user-details">
-          <span class="user-name">{{ user.name }}</span>
           <span class="user-email">{{ user.email }}</span>
+          <span class="user-name">{{ user.name }}</span>
         </div>
-        <i class="bi bi-chevron-down"></i>
+        <i class="bi bi-chevron-down dropdown-arrow"></i>
       </div>
       
       <div class="dropdown-menu" [class.show]="isMenuOpen">

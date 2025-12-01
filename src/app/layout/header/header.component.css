@@ -3,38 +3,64 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 70px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: 51px;
+  background-color: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
-  z-index: 999;
+  padding: 0 var(--spacing-2xl);
+  z-index: var(--z-index-modal);
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-family-primary);
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 5rem;
 }
 
-.menu-toggle-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.5rem;
-  color: #2c3e50;
-  cursor: pointer;
-  padding: 0.5rem;
-  border-radius: 4px;
-  transition: background-color 0.2s;
+.header-logo {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 0.5rem;
+}
+
+.logo-text {
+  margin: 0;
+  font-size: var(--heading-h4-size);
+  font-weight: var(--heading-h4-weight);
+  color: var(--text-dark);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family-primary);
+  white-space: nowrap;
+}
+
+.menu-toggle-btn {
+  background-color: var(--border-light);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  position: relative;
 }
 
 .menu-toggle-btn:hover {
-  background-color: #f8f9fa;
+  background-color: var(--border-color);
+}
+
+.menu-toggle-btn i {
+  color: var(--text-secondary);
+  font-size: var(--font-size-2xl);
 }
 
 .header-title {
@@ -99,66 +125,80 @@
 .user-info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--spacing-md);
   cursor: pointer;
-  padding: 0.5rem;
-  border-radius: 8px;
-  transition: background-color 0.2s;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base);
 }
 
 .user-info:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bg-secondary);
 }
 
 .user-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #3498db;
-  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--border-light);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
+  flex-shrink: 0;
+  border: none;
 }
 
 .user-details {
   display: flex;
   flex-direction: column;
-}
-
-.user-name {
-  font-weight: 600;
-  color: #2c3e50;
-  font-size: 0.875rem;
-  line-height: 1.2;
+  gap: 0.125rem;
 }
 
 .user-email {
-  font-size: 0.75rem;
-  color: #6c757d;
-  line-height: 1.2;
+  font-size: var(--font-size-base);
+  color: var(--text-dark);
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-medium);
+  display: block;
+  font-family: var(--font-family-primary);
 }
 
-.user-info i.bi-chevron-down {
-  font-size: 0.875rem;
-  color: #6c757d;
+.user-name {
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  display: block;
+  font-family: var(--font-family-primary);
+}
+
+.dropdown-arrow {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-left: var(--spacing-sm);
+  transition: transform var(--transition-base);
+}
+
+.user-info:hover .dropdown-arrow {
+  color: var(--text-dark);
 }
 
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
-  background-color: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
   min-width: 200px;
   padding: 0.5rem 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
-  transition: all 0.2s;
+  transition: all var(--transition-base);
 }
 
 .dropdown-menu.show {
@@ -172,14 +212,15 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-base);
   cursor: pointer;
+  font-size: var(--font-size-base);
 }
 
 .dropdown-item:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bg-secondary);
 }
 
 .dropdown-item i {
@@ -190,7 +231,7 @@
 
 .dropdown-divider {
   height: 1px;
-  background-color: #dee2e6;
+  background-color: var(--border-color);
   margin: 0.5rem 0;
 }
 

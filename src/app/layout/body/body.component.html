@@ -1,7 +1,7 @@
 <div class="body-container">
   <app-sidebar [isCollapsed]="isSidebarCollapsed" (toggle)="toggleSidebar()"></app-sidebar>
   <div class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
-    <app-header (menuToggle)="toggleSidebar()"></app-header>
+    <app-header [isSidebarCollapsed]="isSidebarCollapsed" (menuToggle)="toggleSidebar()"></app-header>
     <main class="content-area">
       <router-outlet></router-outlet>
     </main>

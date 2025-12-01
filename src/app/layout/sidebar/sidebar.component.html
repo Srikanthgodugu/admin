@@ -1,9 +1,9 @@
 <aside [class.collapsed]="isCollapsed" class="sidebar">
   <div class="sidebar-header">
-    <h4 *ngIf="!isCollapsed" class="sidebar-title">Admin Panel</h4>
-    <button class="toggle-btn" (click)="toggleSidebar()" type="button">
-      <i [class]="isCollapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left'"></i>
-    </button>
+    <div class="sidebar-logo">
+      <h4 *ngIf="!isCollapsed" class="sidebar-title">MSR</h4>
+      <h4 *ngIf="isCollapsed" class="sidebar-title-collapsed">MSR</h4>
+    </div>
   </div>
   
   <nav class="sidebar-nav">
@@ -13,20 +13,27 @@
           *ngIf="!item.children"
           [routerLink]="item.route" 
           routerLinkActive="active"
+          [routerLinkActiveOptions]="{exact: false}"
           class="menu-link"
           [title]="isCollapsed ? item.label : ''"
         >
-          <i *ngIf="item.icon" [class]="item.icon"></i>
+          <i *ngIf="item.icon" [class]="'bi ' + item.icon"></i>
           <span *ngIf="!isCollapsed" class="menu-label">{{ item.label }}</span>
         </a>
         
         <div *ngIf="item.children" class="menu-group">
-          <div class="menu-link menu-group-header" [title]="isCollapsed ? item.label : ''">
-            <i *ngIf="item.icon" [class]="item.icon"></i>
+          <div 
+            class="menu-link menu-group-header" 
+            [class.expanded]="isExpanded(item)"
+            [class.active]="hasActiveChild(item)"
+            (click)="toggleSubmenu(item)"
+            [title]="isCollapsed ? item.label : ''"
+          >
+            <i *ngIf="item.icon" [class]="'bi ' + item.icon"></i>
             <span *ngIf="!isCollapsed" class="menu-label">{{ item.label }}</span>
-            <i *ngIf="!isCollapsed" class="bi bi-chevron-down ms-auto"></i>
+            <i *ngIf="!isCollapsed" class="bi bi-chevron-right chevron-icon" [class.rotated]="isExpanded(item)"></i>
           </div>
-          <ul *ngIf="!isCollapsed" class="submenu-list">
+          <ul *ngIf="!isCollapsed && isExpanded(item)" class="submenu-list">
             <li *ngFor="let child of item.children" class="submenu-item">
               <a [routerLink]="child.route" routerLinkActive="active" class="submenu-link">
                 {{ child.label }}
@@ -37,5 +44,12 @@
       </li>
     </ul>
   </nav>
+  
+  <div class="sidebar-footer">
+    <div *ngIf="!isCollapsed" class="footer-text">
+      <p class="copyright">©2025 MSR Platform</p>
+      <p class="datetime">{{ getCurrentDateTime() }}</p>
+    </div>
+  </div>
 </aside>
 
